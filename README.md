@@ -6,7 +6,7 @@
 **English** | [العربية](README.ar.md)
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![OpenCode](https://img.shields.io/badge/OpenCode-V2.5.1%20Verified-10b981.svg)](05-adapters/opencode/)
+[![OpenCode](https://img.shields.io/badge/OpenCode-V2%20Verified-10b981.svg)](05-adapters/opencode/)
 [![Portable Core](https://img.shields.io/badge/Core-100%25%20Tool--Agnostic%20Markdown-6366f1.svg)](05-adapters/cross-tool/portability-guide.md)
 [![Architecture](https://img.shields.io/badge/Architecture-3--Zone%20Hybrid%20Hexagonal-f59e0b.svg)](01-core-model/operating-model.md)
 
@@ -23,7 +23,7 @@ Most AI coding setups collapse into one of two failure modes: **scattered ad-hoc
 1. **Execution Reliability:** Turn informal, ambiguous requests—on both familiar and unfamiliar codebases—into structured requirements, trade-off-backed designs, verified implementations, and safe database/release handoffs.
 2. **Active Engineering Apprenticeship:** Embed **3-stage contextual learning** (Pre / During / Post execution) into every task so the engineer builds lasting architectural and analytical competence rather than blindly copy-pasting AI output.
 3. **Strict Governance Without Friction:** Enforce risk-based permissions (`T0–T4`), dual environment profiles (`Work-Restricted` vs. `Personal-Unrestricted`), evidence-based Quality Gates (`G1–G7`), and an execution **Circuit Breaker**—while scaling process weight down for small tasks (`Track 0–3`).
-4. **100% Tool-Agnostic Portability:** Separate the **Portable Core** (pure Markdown/YAML workflows, knowledge, skills, and governance) from thin **Tool Adapters** (verified for **OpenCode V2.5.1**, with ready-made adapters for GitHub Copilot, Codex, and Claude-compatible tools).
+4. **100% Tool-Agnostic Portability:** Separate the **Portable Core** (pure Markdown/YAML workflows, knowledge, skills, and governance) from thin **Tool Adapters** (verified for **OpenCode V2**, with ready-made adapters for GitHub Copilot, Codex, and Claude-compatible tools).
 
 ## Architecture: The 3-Zone Hybrid Operating Model
 
@@ -47,7 +47,7 @@ flowchart TB
     ZoneB -.->|"Contextual Explanations & Lessons"| Human["Software Engineer"]
 
     Orch -->|"Portable Markdown Contracts"| Adapters["Zone C: Hexagonal Tool Adapter Layer"]
-    Adapters --> OC["OpenCode V2.5.1 / Copilot / Codex"]
+    Adapters --> OC["OpenCode V2 / Copilot / Codex"]
     Adapters --> Env["Local CLI / Git / SQL Script Export"]
     Env -->|"Verified Build & Test Evidence"| WF
 ```
@@ -73,12 +73,12 @@ axiom-engineering-os/
 ├── 03-knowledge-and-templates/    # Knowledge Architecture, Living State, ADRs, Task/DB/Delivery Templates
 ├── 04-learning-and-eval/          # 3-Stage Learning Framework, Monthly Scorecard & Pruning SOP
 ├── 05-adapters/
-│   ├── opencode/                  # Verified OpenCode V2.5.1 Configs, 7 Skills, 3 Subagents, 6 Slash Commands
+│   ├── opencode/                  # Verified OpenCode V2 Configs, 7 Skills, 3 Subagents, 6 Slash Commands
 │   └── cross-tool/                # Thin Adapters for GitHub Copilot, Claude-compatible & .agents tools
 └── 06-product-lifecycle/          # Track 3 Product Lifecycle Guide, SRS/TDD/Release Templates & Example Overlays
 ```
 
-## Quick Start (OpenCode V2.5.1 — 5 Minutes)
+## Quick Start (OpenCode V2 — 5 Minutes)
 
 ### 1. Install Global Core (Instructions, Policies, Skills, Subagents & Commands)
 On Windows PowerShell (adjust `$HOME/.config/opencode` on macOS/Linux):
