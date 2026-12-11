@@ -1,0 +1,146 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  // Work-Restricted Profile permissions for OpenCode V2.5.1 (Windows / PowerShell)
+  // Ordered rules: last matching rule wins.
+  "permissions": [
+    // T0: Safe reads inside project; ask before touching external directories
+    {
+      "action": "external_directory",
+      "resource": "*",
+      "effect": "ask"
+    },
+    {
+      "action": "read",
+      "resource": "*",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*.env",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.*",
+      "effect": "deny"
+    },
+    {
+      "action": "read",
+      "resource": "*.env.example",
+      "effect": "allow"
+    },
+    {
+      "action": "read",
+      "resource": "*appsettings*.Production*.json",
+      "effect": "ask"
+    },
+
+    // Default shell posture: ask before running any shell command
+    {
+      "action": "shell",
+      "resource": "*",
+      "effect": "ask"
+    },
+
+    // T0/T1: Safe read-only Git & local .NET build/test commands
+    {
+      "action": "shell",
+      "resource": "git status *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git diff *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git log *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git branch *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet build *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet test *",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet --info",
+      "effect": "allow"
+    },
+
+    // T3: Controlled operations (explicit approval required)
+    {
+      "action": "shell",
+      "resource": "dotnet restore *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet add package *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git commit *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git checkout *",
+      "effect": "ask"
+    },
+    {
+      "action": "shell",
+      "resource": "git switch *",
+      "effect": "ask"
+    },
+
+    // T4: Restricted operations (hard-denied in Work-Restricted Profile)
+    {
+      "action": "shell",
+      "resource": "git push *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "sqlcmd *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "Invoke-Sqlcmd *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "psql *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "mysql *",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet ef database update*",
+      "effect": "deny"
+    },
+    {
+      "action": "shell",
+      "resource": "dotnet ef database drop*",
+      "effect": "deny"
+    }
+  ]
+}

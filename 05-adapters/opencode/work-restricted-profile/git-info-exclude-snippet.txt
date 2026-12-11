@@ -1,0 +1,4 @@
+# AI Engineering OS — Local Work Isolation (do not commit to shared repo)
+AGENTS.md
+.opencode/
+.ai-context/
